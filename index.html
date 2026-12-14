@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GURU SODA — Reading Challenge</title>
+<link rel="icon" href="assets/drinks/1.webp"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/portrait.css">
+<script defer src="js/levels.js"></script><script defer src="js/poses.js"></script><script defer src="js/audio.js"></script><script defer src="js/animation.js"></script><script defer src="js/game.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 32 32"><path d="M7 5 Q7 1 11 3 L29 14 Q32 16 29 18 L11 29 Q7 31 7 27Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="full" viewBox="0 0 32 32"><path d="M4 12V4H12M20 4H28V12M4 20V28H12M20 28H28V20"/></symbol>
+<symbol id="gear" viewBox="0 0 32 32"><path d="M13 2h6l1 4 3 2 4-1 3 5-3 3v3l3 3-3 5-4-1-3 2-1 4h-6l-1-4-3-2-4 1-3-5 3-3v-3l-3-3 3-5 4 1 3-2Z"/><circle cx="16" cy="16.5" r="5"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 11h6l8-7v24l-8-7H3Z" fill="currentColor"/><path d="M22 10Q28 16 22 22M26 5Q36 16 26 27"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path d="M3 11h6l8-7v24l-8-7H3Z" fill="currentColor"/><path d="M22 12l8 8m0-8-8 8"/></symbol>
+<symbol id="back" viewBox="0 0 32 32"><path d="M14 5L3 16l11 11M4 16h25"/></symbol>
+<symbol id="undo" viewBox="0 0 32 32"><path d="M11 3L3 11l8 8M4 11h15c13 0 13 17-1 17h-7"/></symbol>
+<symbol id="star" viewBox="0 0 100 100"><path d="M46 9Q50 0 55 9L67 32L92 36Q101 38 94 46L76 64L80 89Q81 97 73 94L50 82L26 94Q18 97 20 87L24 63L6 45Q0 37 10 36L34 32Z" fill="#ffb400" stroke="#712f17" stroke-width="4"/><path fill="#ffe652" stroke="none" d="M50 10L63 36L93 40L68 55L50 77L23 89L30 61L8 40L38 36Z"/><path d="M46 32L41 42L24 44" stroke="#fff" stroke-width="6"/></symbol>
+</defs></svg>
+<main id="stage">
+<section id="home" aria-label="GURU SODA Reading Challenge">
+<picture><source media="(max-aspect-ratio: 11199/10000)" srcset="assets/backgrounds/portrait.webp"><img class="hero" src="assets/backgrounds/cover.webp" alt="GURU SODA — Reading Challenge"></picture>
+<div class="start"><button class="big" id="start"><svg><use href="#play"/></svg> LET'S PLAY!</button>
+<p>Read it. Tap it. Collect it!</p></div></section>
+<section id="choose" hidden><h1>Choose a level</h1><div id="machines"></div></section>
+<section id="game" hidden>
+<header><h1 id="title"></h1><div id="progress" aria-live="polite"></div></header>
+<div id="machine">
+<div class="console"><div id="display">READY</div><div class="coin"></div><div id="lights"></div><div class="slot"></div><div class="return"></div></div>
+<div class="chrome"><div id="glass"><div id="rack"></div><div class="sheen"></div></div></div>
+<div class="tray"></div><div id="brand"><svg><use href="#star"/></svg> GURU SODA <svg><use href="#star"/></svg></div>
+</div>
+<aside><h2>My drinks</h2><div id="collection"></div></aside>
+<div id="party" hidden>
+<svg class="gold"><use href="#star"/></svg>
+<h1>SOLD OUT!</h1>
+<h2>You're a reading superstar!</h2><p>You collected all the drinks!</p><strong id="score"></strong>
+<div><button id="next" class="big"></button><button id="again">Play again</button><button id="levels">Choose level</button></div>
+</div>
+<footer><button id="undoBtn"><svg><use href="#undo"/></svg> Undo</button><span>Read a word and tap the drink!</span><button id="voice"></button></footer>
+</section>
+<section id="master" hidden><h1>Phonics Master!</h1><h2>You read 64 words!</h2>
+<div id="allDrinks"></div><div class="crate">GURU<br>SODA</div>
+<div class="award"><div class="cup"><img src="assets/drinks/8.webp" alt="Golden soda trophy"><svg><use href="#star"/></svg></div><b>GURU READING<br>CHAMPION</b></div>
+<button id="finish" class="big">Choose level</button></section>
+<div id="actors" hidden><canvas id="girl" width="448" height="600"></canvas><div id="cat"><div class="tail"></div><div class="body"></div><div class="head"><i></i><i></i></div></div></div>
+<nav><button id="backBtn" hidden><svg><use href="#back"/></svg> <span>Levels</span></button>
+<button id="settings" title="Teacher Mode" aria-label="Teacher Mode"><svg><use href="#gear"/></svg></button>
+<button id="fullBtn" title="Full screen" aria-label="Full screen"><svg><use href="#full"/></svg></button></nav>
+</main>
+<dialog id="teacher" aria-labelledby="teacherTitle">
+<form method="dialog"><h2 id="teacherTitle">Teacher Mode</h2><button aria-label="Close" class="close">×</button></form>
+<div class="fields">
+<label>Level<select id="pick"></select></label>
+<label>Audio mode<select id="mode"><option value="check">Check Mode</option><option value="practice">Practice Mode</option><option value="silent">Silent Mode</option></select></label>
+<label>Voice<input type="checkbox" id="speech"></label><label>Sound effects<input type="checkbox" id="sfx"></label>
+<label>Highlight sounds<input type="checkbox" id="highlight"></label><label>Background motion<input type="checkbox" id="ambient"></label>
+<label>Collection speed<select id="speed"><option value="1">Normal</option><option value="2">Fast</option><option value="0">Skip animation</option></select></label>
+<div class="tools"><button id="shuffle">Shuffle</button><button id="restart">Restart</button></div>
+</div>
+<label for="custom">Custom level</label>
+<textarea id="custom" placeholder="cat, moon, train" rows="3" spellcheck="false"></textarea>
+<small id="notice">Separate words with commas or new lines. New words play silently.</small>
+<div class="actions"><button id="reset">Reset progress</button><button id="customStart">Play custom</button><button id="done">Done</button></div>
+</dialog>
+</body></html>

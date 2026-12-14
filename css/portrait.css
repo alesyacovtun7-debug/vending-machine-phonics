@@ -1,0 +1,69 @@
+#stage.portrait{width:1000px;height:1440px}
+.portrait #home{background:#ffefcd}
+.portrait .start{position:absolute;top:82.6%;width:100%}
+.portrait #start{font-size:58px}
+.portrait .start p{font-size:37px;margin:27px 0}
+.tall #start{font-size:75px}
+.tall .start p{font-size:47px;margin:34px 0}
+.portrait #choose h1{margin-top:124px}
+.portrait #machines{inset:268px 54px auto;grid-template-columns:repeat(2,1fr);gap:38px}
+.portrait .machineCard img{width:300px}
+.portrait .machineCard span{top:26px}
+.portrait header{top:112px;left:8px;right:8px;gap:23px}
+.portrait header h1{font-size:37px}
+.portrait #progress{font-size:24px}
+.portrait #machine{left:202px;top:200px;width:787px;height:814px}
+.portrait .chrome{left:2%;right:12.5%;height:84%;padding:6px}
+.portrait .console{right:1%;width:11%}
+.portrait .tray{bottom:2.7%;height:10%}
+.portrait #brand{font-size:35px;gap:10px}
+.portrait #lights{gap:1px}
+.portrait #display{font-size:16px}
+.portrait #girl,.portrait #girlFront{transform:scale(.6);top:558px;left:3px}
+.portrait #cat{left:77px;top:887px;width:127px;height:134px}
+.portrait aside{top:1050px;left:38px;width:924px;padding-bottom:12px}
+.portrait aside h2{padding:3px}
+.portrait #collection{grid-template-columns:repeat(9,1fr)}
+.portrait .mini{height:92px}
+.portrait footer{left:20px;right:20px;bottom:40px}
+.portrait #party{left:224px;width:657px;top:296px}
+.portrait #master h1{margin-top:138px}
+.portrait #allDrinks{left:283px;top:460px}
+.portrait.champion #girl{top:515px;transform:scale(.78)}
+.portrait.champion #cat{top:956px}
+.portrait .crate{left:70px;bottom:264px}
+.portrait .award{top:310px;right:280px;width:434px}
+.portrait .award b{font-size:32px}
+.portrait .cup{position:absolute;left:-192px;top:10px;transform:scale(.7)}
+.portrait #finish{top:1260px}
+.portrait nav button{min-width:80px;height:77px;font-size:33px}
+#stage.tall{height:1920px}
+.tall #machine{height:1190px;top:266px}
+.tall .chrome{height:86%}
+.tall .tray{bottom:2.2%;height:8%}
+.tall #brand{bottom:1.6%}
+.tall header{top:128px;flex-direction:column;gap:7px}
+.tall header h1{font-size:52px}
+.tall #progress,.tall #progress b{font-size:34px}
+.tall:not(.champion) #girl,.tall #girlFront{top:993px}
+.tall:not(.champion) #cat{top:1324px}
+.tall aside{top:1484px}
+.tall footer{bottom:44px;font-size:34px;gap:10px}
+.tall footer button{font-size:28px;height:88px;padding:8px 18px}
+.tall .hear{width:62px;height:59px;font-size:32px}
+.tall #party{top:485px;height:700px}
+.tall #party>div{flex-wrap:wrap;justify-content:center;max-width:530px}
+.tall #party button{font-size:28px}
+.tall #machines{top:345px;gap:67px 20px}
+.tall .machineCard img{width:405px}
+.tall .machineCard span{top:39px;font-size:34px}
+.tall .machineCard small{font-size:26px}
+.tall #choose h1{margin-top:174px}
+.tall #master,.tall.champion #actors{transform:translateY(200px)}
+.portrait #allDrinks .mini{height:78px}
+.portrait #allDrinks .mini .drink{width:94%}
+#stage.portrait{background-size:auto 100%}
+.portrait .hero{height:100%;width:100%;object-fit:contain}
+.portrait.cover nav{left:32px;right:32px;bottom:74px;justify-content:space-between}
+.portrait.cover nav button{width:88px;height:88px}
+.portrait .machineCard small{white-space:nowrap}
